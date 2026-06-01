@@ -34,23 +34,51 @@ function Login() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100 px-4">
-      <form onSubmit={handleLogin} className="bg-white p-6 rounded shadow w-full max-w-md">
-        <h2 className="text-2xl font-bold mb-4 text-center">Login</h2>
+    <div className="page-shell flex items-center justify-center">
+      <div className="page-container max-w-xl">
+        <form onSubmit={handleLogin} className="form-panel">
+          <div className="card-accent bg-gradient-to-r from-sky-600 to-cyan-500" />
+          <h2 className="text-3xl font-semibold text-slate-950 mb-4 text-center">Login</h2>
+          <p className="text-sm text-slate-600 text-center mb-8">
+            Secure access to the employee task and reporting platform.
+          </p>
 
-        <input name="email" type="email" placeholder="Email" onChange={handleChange} className="border p-2 w-full mb-3" required />
+          <label className="form-label" htmlFor="email">
+            Email
+          </label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            placeholder="Email"
+            onChange={handleChange}
+            className="field-input mb-4"
+            required
+          />
 
-        <input name="password" type="password" placeholder="Password" onChange={handleChange} className="border p-2 w-full mb-3" required />
+          <label className="form-label" htmlFor="password">
+            Password
+          </label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            placeholder="Password"
+            onChange={handleChange}
+            className="field-input mb-6"
+            required
+          />
 
-        <button className="bg-green-600 text-white p-2 w-full rounded">Login</button>
+          <button className="primary-button w-full mb-4">Login</button>
 
-        <p className="mt-3 text-center">
-          New user?{" "}
-          <span onClick={() => navigate("/signup")} className="text-blue-600 cursor-pointer">
-            Signup
-          </span>
-        </p>
-      </form>
+          <p className="mt-3 text-center text-sm text-slate-600">
+            New user?{' '}
+            <span onClick={() => navigate("/signup")} className="font-semibold text-sky-600 hover:text-sky-700 cursor-pointer">
+              Signup
+            </span>
+          </p>
+        </form>
+      </div>
     </div>
   );
 }

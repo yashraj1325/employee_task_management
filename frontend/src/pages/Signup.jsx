@@ -29,30 +29,71 @@ function Signup() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100 px-4">
-      <form onSubmit={handleSignup} className="bg-white p-6 rounded shadow w-full max-w-md">
-        <h2 className="text-2xl font-bold mb-4 text-center">Signup</h2>
+    <div className="page-shell flex items-center justify-center">
+      <div className="page-container max-w-xl">
+        <form onSubmit={handleSignup} className="form-panel">
+          <div className="card-accent bg-gradient-to-r from-sky-600 to-cyan-500" />
+          <h2 className="text-3xl font-semibold text-slate-950 mb-4 text-center">Signup</h2>
+          <p className="text-sm text-slate-600 text-center mb-8">
+            Create an account to manage tasks and report daily progress.
+          </p>
 
-        <input name="name" placeholder="Name" onChange={handleChange} className="border p-2 w-full mb-3" required />
+          <label className="form-label" htmlFor="name">
+            Name
+          </label>
+          <input
+            id="name"
+            name="name"
+            placeholder="Name"
+            onChange={handleChange}
+            className="field-input mb-4"
+            required
+          />
 
-        <input name="email" type="email" placeholder="Email" onChange={handleChange} className="border p-2 w-full mb-3" required />
+          <label className="form-label" htmlFor="email">
+            Email
+          </label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            placeholder="Email"
+            onChange={handleChange}
+            className="field-input mb-4"
+            required
+          />
 
-        <input name="password" type="password" placeholder="Password" onChange={handleChange} className="border p-2 w-full mb-3" required />
+          <label className="form-label" htmlFor="password">
+            Password
+          </label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            placeholder="Password"
+            onChange={handleChange}
+            className="field-input mb-4"
+            required
+          />
 
-        <select name="role" onChange={handleChange} className="border p-2 w-full mb-3">
-          <option value="employee">Employee</option>
-          <option value="manager">Manager</option>
-        </select>
+          <label className="form-label" htmlFor="role">
+            Role
+          </label>
+          <select id="role" name="role" onChange={handleChange} className="field-select mb-6">
+            <option value="employee">Employee</option>
+            <option value="manager">Manager</option>
+          </select>
 
-        <button className="bg-blue-600 text-white p-2 w-full rounded">Signup</button>
+          <button className="primary-button w-full mb-4">Signup</button>
 
-        <p className="mt-3 text-center">
-          Already have account?{" "}
-          <span onClick={() => navigate("/")} className="text-blue-600 cursor-pointer">
-            Login
-          </span>
-        </p>
-      </form>
+          <p className="mt-3 text-center text-sm text-slate-600">
+            Already have an account?{' '}
+            <span onClick={() => navigate("/")} className="font-semibold text-sky-600 hover:text-sky-700 cursor-pointer">
+              Login
+            </span>
+          </p>
+        </form>
+      </div>
     </div>
   );
 }

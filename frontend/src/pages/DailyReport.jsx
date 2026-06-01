@@ -24,18 +24,53 @@ function DailyReport() {
   };
 
   return (
-    <div className="p-6">
-      <form onSubmit={submitReport} className="bg-white p-6 shadow rounded max-w-md">
-        <h2 className="text-2xl font-bold mb-4">Daily Work Report</h2>
+    <div className="page-shell">
+      <div className="page-container max-w-2xl">
+        <form onSubmit={submitReport} className="form-panel">
+          <div className="card-accent bg-gradient-to-r from-sky-600 to-cyan-500" />
+          <h2 className="text-3xl font-semibold text-slate-950 mb-4 text-center">Daily Work Report</h2>
+          <p className="text-sm text-slate-600 text-center mb-8">
+            Capture your daily progress with a streamlined report form.
+          </p>
 
-        <textarea name="workSummary" placeholder="Work Summary" onChange={handleChange} className="border p-2 w-full mb-3" required />
+          <label className="form-label" htmlFor="workSummary">
+            Work Summary
+          </label>
+          <textarea
+            id="workSummary"
+            name="workSummary"
+            placeholder="Work Summary"
+            onChange={handleChange}
+            className="field-textarea mb-4"
+            required
+          />
 
-        <textarea name="blockers" placeholder="Blockers" onChange={handleChange} className="border p-2 w-full mb-3" />
+          <label className="form-label" htmlFor="blockers">
+            Blockers
+          </label>
+          <textarea
+            id="blockers"
+            name="blockers"
+            placeholder="Blockers"
+            onChange={handleChange}
+            className="field-textarea mb-4"
+          />
 
-        <input name="date" type="date" onChange={handleChange} className="border p-2 w-full mb-3" required />
+          <label className="form-label" htmlFor="date">
+            Date
+          </label>
+          <input
+            id="date"
+            name="date"
+            type="date"
+            onChange={handleChange}
+            className="field-input mb-6"
+            required
+          />
 
-        <button className="bg-green-600 text-white px-4 py-2 rounded">Submit</button>
-      </form>
+          <button className="primary-button w-full">Submit</button>
+        </form>
+      </div>
     </div>
   );
 }
